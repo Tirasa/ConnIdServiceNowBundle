@@ -18,11 +18,11 @@ package net.tirasa.connid.bundles.servicenow.service;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Map.Entry;
-import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.Response;
 import net.tirasa.connid.bundles.servicenow.SNConnectorConfiguration;
 import net.tirasa.connid.bundles.servicenow.dto.Resource;
 import net.tirasa.connid.bundles.servicenow.utils.SNAttributes;
@@ -38,15 +38,15 @@ public class SNService {
 
     protected final SNConnectorConfiguration config;
 
-    public final static String RESPONSE_RESULT = "result";
+    public static final String RESPONSE_RESULT = "result";
 
-    public final static String RESPONSE_BATCH_REQUEST_ID = "batch_request_id";
+    public static final String RESPONSE_BATCH_REQUEST_ID = "batch_request_id";
 
-    public final static String RESPONSE_SERVICED_REQUESTS = "serviced_requests";
+    public static final String RESPONSE_SERVICED_REQUESTS = "serviced_requests";
 
-    public final static String BATCH_OP = "batch";
+    public static final String BATCH_OP = "batch";
 
-    public final static String RESPONSE_HEADER_TOTAL_COUNT = "x-total-count";
+    public static final String RESPONSE_HEADER_TOTAL_COUNT = "x-total-count";
 
     public enum ResourceTable {
         sys_user,

@@ -108,7 +108,7 @@ public class SNConnectorTests {
 
     private static SNConnector CONN;
 
-    private static ConnectorFacade connector;
+    private static ConnectorFacade CONNECTOR;
 
     private static SNConnectorConfiguration buildConfiguration(Map<String, String> configuration) {
         SNConnectorConfiguration connectorConfiguration = new SNConnectorConfiguration();
@@ -160,7 +160,7 @@ public class SNConnectorTests {
             CONN.schema();
         }
 
-        connector = newFacade();
+        CONNECTOR = newFacade();
 
         assertNotNull(CONF);
         assertNotNull(isValid);
@@ -207,7 +207,7 @@ public class SNConnectorTests {
     public void search() {
         ToListResultsHandler handler = new ToListResultsHandler();
 
-        SearchResult result = connector.search(ObjectClass.ACCOUNT,
+        SearchResult result = CONNECTOR.search(ObjectClass.ACCOUNT,
                 null,
                 handler,
                 new OperationOptionsBuilder().build());
@@ -216,7 +216,7 @@ public class SNConnectorTests {
         assertEquals(-1, result.getRemainingPagedResults());
         assertFalse(handler.getObjects().isEmpty());
 
-        result = connector.search(ObjectClass.ACCOUNT,
+        result = CONNECTOR.search(ObjectClass.ACCOUNT,
                 null,
                 handler,
                 new OperationOptionsBuilder().setPageSize(1).build());
@@ -224,7 +224,7 @@ public class SNConnectorTests {
         assertNotNull(result.getPagedResultsCookie());
         assertEquals(-1, result.getRemainingPagedResults());
 
-        result = connector.search(ObjectClass.ACCOUNT,
+        result = CONNECTOR.search(ObjectClass.ACCOUNT,
                 null,
                 handler,
                 new OperationOptionsBuilder().setPagedResultsOffset(2).setPageSize(1).build());
@@ -389,7 +389,7 @@ public class SNConnectorTests {
         userAttrs.add(AttributeBuilder.build(PredefinedAttributes.GROUPS_NAME, Arrays.asList(grpUids)));
         userAttrs.add(password);
 
-        Uid created = connector.create(ObjectClass.ACCOUNT, userAttrs, new OperationOptionsBuilder().build());
+        Uid created = CONNECTOR.create(ObjectClass.ACCOUNT, userAttrs, new OperationOptionsBuilder().build());
         assertNotNull(created);
         assertFalse(created.getUidValue().isEmpty());
         LOG.info("Created User uid: {0}", created);
@@ -401,7 +401,7 @@ public class SNConnectorTests {
         Set<Attribute> grpAttrs = new HashSet<>();
         grpAttrs.add(AttributeBuilder.build(SNAttributes.RESOURCE_ATTRIBUTE_NAME, GROUPNAME + uid.toString()));
 
-        Uid created = connector.create(ObjectClass.GROUP, grpAttrs, new OperationOptionsBuilder().build());
+        Uid created = CONNECTOR.create(ObjectClass.GROUP, grpAttrs, new OperationOptionsBuilder().build());
         assertNotNull(created);
         assertFalse(created.getUidValue().isEmpty());
         LOG.info("Created Group uid: {0}", created);
@@ -423,7 +423,7 @@ public class SNConnectorTests {
         // groups to replace
         userAttrs.add(AttributeBuilder.build(PredefinedAttributes.GROUPS_NAME, Arrays.asList(grpUids)));
 
-        Uid updated = connector.update(
+        Uid updated = CONNECTOR.update(
                 ObjectClass.ACCOUNT, created, userAttrs, new OperationOptionsBuilder().build());
         assertNotNull(updated);
         assertFalse(updated.getUidValue().isEmpty());
@@ -464,7 +464,7 @@ public class SNConnectorTests {
 
         // SEARCH BY USERNAME
         final List<ConnectorObject> found = new ArrayList<>();
-        connector.search(ObjectClass.ACCOUNT,
+        CONNECTOR.search(ObjectClass.ACCOUNT,
                 new EqualsFilter(new Name(user.getUserName())),
                 found::add,
                 new OperationOptionsBuilder().setAttributesToGet(SNAttributes.USER_ATTRIBUTE_USERNAME).build());
@@ -486,7 +486,7 @@ public class SNConnectorTests {
         oob.setPageSize(1);
         oob.setSortKeys(new SortKey(SNAttributes.USER_ATTRIBUTE_USERNAME, false));
 
-        connector.search(ObjectClass.ACCOUNT, null, handler, oob.build());
+        CONNECTOR.search(ObjectClass.ACCOUNT, null, handler, oob.build());
 
         assertEquals(1, results.size());
 
@@ -497,7 +497,7 @@ public class SNConnectorTests {
         String cookie = "";
         do {
             oob.setPagedResultsCookie(cookie);
-            final SearchResult searchResult = connector.search(ObjectClass.ACCOUNT, null, handler, oob.build());
+            final SearchResult searchResult = CONNECTOR.search(ObjectClass.ACCOUNT, null, handler, oob.build());
             cookie = searchResult.getPagedResultsCookie();
         } while (cookie != null);
         LOG.info("Paged search results : {0}", results);

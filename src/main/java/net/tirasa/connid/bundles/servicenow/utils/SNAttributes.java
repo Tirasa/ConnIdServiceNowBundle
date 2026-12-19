@@ -39,6 +39,9 @@ public final class SNAttributes {
     
     public static final String RESOURCE_ATTRIBUTE_LDAP_SERVER = "ldap_server";
 
+    private SNAttributes() {
+    }
+
     public static Schema buildSchema() {
 
         SchemaBuilder builder = new SchemaBuilder(SNConnector.class);

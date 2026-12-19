@@ -48,7 +48,7 @@ public class BatchOperation implements Serializable {
 
         private BatchOperation instance;
 
-        private final BatchOperation getInstance() {
+        private BatchOperation getInstance() {
             if (instance == null) {
                 instance = new BatchOperation();
             }

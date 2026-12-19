@@ -17,23 +17,26 @@ package net.tirasa.connid.bundles.servicenow.service;
 
 import java.util.regex.Pattern;
 
-public class DetectHtml {
+public final class DetectHtml {
 
-    public final static String TAGSTART =
+    public static final String TAGSTART =
             "\\<\\w+((\\s+\\w+(\\s*\\=\\s*(?:\".*?\"|'.*?'|[^'\"\\>\\s]+))?)+\\s*|\\s*)\\>";
 
-    public final static String TAGEND =
+    public static final String TAGEND =
             "\\</\\w+\\>";
 
-    public final static String TAGSELFCLOSING =
+    public static final String TAGSELFCLOSING =
             "\\<\\w+((\\s+\\w+(\\s*\\=\\s*(?:\".*?\"|'.*?'|[^'\"\\>\\s]+))?)+\\s*|\\s*)/\\>";
 
-    public final static String HTMLENTITY =
+    public static final String HTMLENTITY =
             "&[a-zA-Z][a-zA-Z0-9]+;";
 
-    public final static Pattern HTMLPATTERN = Pattern.compile("(" + TAGSTART + ".*" + TAGEND + ")|(" + TAGSELFCLOSING
+    public static final Pattern HTMLPATTERN = Pattern.compile("(" + TAGSTART + ".*" + TAGEND + ")|(" + TAGSELFCLOSING
             + ")|(" + HTMLENTITY + ")", Pattern.DOTALL
     );
+
+    private DetectHtml() {
+    }
 
     public static boolean isHtml(final String text) {
         boolean ret = false;

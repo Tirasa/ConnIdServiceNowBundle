@@ -22,7 +22,7 @@ public interface BaseEntity {
 
     String getSysId();
 
-    void setSysId(String sys_id);
+    void setSysId(String sysId);
 
     Set<Attribute> toAttributes() throws IllegalArgumentException, IllegalAccessException;
 

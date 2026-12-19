@@ -25,13 +25,16 @@ import org.identityconnectors.common.logging.Log;
 import org.identityconnectors.common.security.GuardedString;
 import org.identityconnectors.framework.common.exceptions.ConnectorException;
 
-public class SNUtils {
+public final class SNUtils {
 
     private static final Log LOG = Log.getLog(SNUtils.class);
 
-    public final static ObjectMapper MAPPER = new ObjectMapper()
+    public static final ObjectMapper MAPPER = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
             .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL); // can send "" values
+
+    private SNUtils() {
+    }
 
     public static GuardedString createProtectedPassword(final String password) {
         GuardedString guardedString = new GuardedString(password.toCharArray());

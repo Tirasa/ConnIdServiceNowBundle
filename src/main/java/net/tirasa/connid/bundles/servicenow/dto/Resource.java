@@ -1463,6 +1463,8 @@ public class Resource implements BaseEntity {
                         case "ldap_server":
                             value = SNComplex.class.cast(value).getValue();
                             break;
+                        default:
+                            break;
                     }
                 }
                 attrs.add(SNAttributes.buildAttributeFromClassField(field,

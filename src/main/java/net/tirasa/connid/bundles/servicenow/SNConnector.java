@@ -15,8 +15,8 @@
  */
 package net.tirasa.connid.bundles.servicenow;
 
+import jakarta.ws.rs.HttpMethod;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +25,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
-import javax.ws.rs.HttpMethod;
 import net.tirasa.connid.bundles.servicenow.dto.BatchOperation;
 import net.tirasa.connid.bundles.servicenow.dto.BatchRequest;
 import net.tirasa.connid.bundles.servicenow.dto.PagedResults;
@@ -136,7 +135,7 @@ public class SNConnector implements
 
             @Override
             public List<Filter> translate(final Filter filter) {
-                return Collections.singletonList(filter);
+                return List.of(filter);
             }
         };
     }
